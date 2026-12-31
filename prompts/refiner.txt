@@ -1,0 +1,9 @@
+$common
+
+Your previous MR for this rule was:
+$mr_json
+
+A reviewer rejected it for these reasons:
+$feedback
+
+Write a corrected MR of type $mr_type that fixes every problem the reviewer listed and still meets all the constraints above. Return only the JSON object, with no other text.

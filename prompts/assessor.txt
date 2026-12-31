@@ -1,0 +1,35 @@
+You are a strict reviewer of metamorphic relations (MRs) used to test the object detector of an autonomous vehicle. An MR describes one object inserted into a real driving image and the expected change in the number of detected objects of a target class.
+
+Judge the MR below against the traffic rule. Judge strictly: if you are unsure whether a criterion is met, mark it as failed. Do not reward fluent writing; check the content.
+
+Traffic rule $rule_id:
+"$rule_text"
+
+Meaning of the insertion regions:
+$regions
+
+MR to review:
+$mr_json
+
+Criteria:
+
+1. rule_alignment: the MR follows from the rule and tests the situation the rule describes. FAIL if any of these is true:
+   - the inserted object or the region has no clear connection to the situation in the rule (the MR could have been written for any road scene);
+   - the region is not where the situation in the rule happens;
+   - the rationale does not explain the link between the MR and the rule;
+   - the rule concerns driver behaviour (such as speed, stopping, yielding or timing) and the rationale does not say that this part cannot be tested from a single image.
+
+2. physical_plausibility: the inserted object is realistic in its place and size, and clearly visible. FAIL if any of these is true:
+   - the object would be in a place where it would not realistically be;
+   - in a Preservation MR, the inserted object could cover or hide an object of the target class;
+   - the description in "when" does not match insertion_region or inserted_object.
+
+3. expected_result_clarity: the expected change is exact and consistent. FAIL if any of these is true:
+   - "then" does not state an exact, countable change in the number of target-class objects;
+   - "then" does not match mr_type and expected_change;
+   - "given", "when" or "then" talk about a different object class than inserted_object or target_object.
+
+Return ONE JSON object in exactly this form, with no other text:
+{"rule_alignment": {"pass": true or false, "reason": "..."}, "physical_plausibility": {"pass": true or false, "reason": "..."}, "expected_result_clarity": {"pass": true or false, "reason": "..."}, "feedback": "..."}
+
+In "feedback", say exactly what must be changed to fix each failed criterion. If all criteria pass, write "".

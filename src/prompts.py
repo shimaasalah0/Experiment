@@ -33,3 +33,21 @@ def build_generator_prompt(strategy, rule_id, rule_text, mr_type):
     }
     common = load("generator_common").substitute(values)
     return load(strategy).substitute(values, common=common)
+
+
+def build_assessor_prompt(rule_id, rule_text, mr_json):
+    return load("assessor").substitute(
+        rule_id=rule_id, rule_text=rule_text, regions=regions_text(), mr_json=mr_json
+    )
+
+
+def build_refiner_prompt(rule_id, rule_text, mr_type, mr_json, feedback):
+    values = {
+        "rule_id": rule_id,
+        "rule_text": rule_text,
+        "mr_type": mr_type,
+        "objects": objects_text(),
+        "regions": regions_text(),
+    }
+    common = load("generator_common").substitute(values)
+    return load("refiner").substitute(values, common=common, mr_json=mr_json, feedback=feedback)
