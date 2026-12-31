@@ -1,0 +1,9 @@
+$common
+
+Think step by step before answering:
+Step 1. What situation does the rule describe, and where does it happen?
+Step 2. Which detectable objects matter in that situation?
+Step 3. Which object should be inserted, and in which region, for a $mr_type MR?
+Step 4. Check every constraint above.
+
+Write your reasoning after the line "Reasoning:". Then write the final JSON object after the line "Final answer:".

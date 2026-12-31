@@ -1,0 +1,3 @@
+$common
+
+Return only the JSON object, with no other text.

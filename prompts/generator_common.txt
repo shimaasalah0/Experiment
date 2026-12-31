@@ -1,0 +1,27 @@
+You are helping to test the object detector of an autonomous vehicle with metamorphic testing.
+
+A metamorphic relation (MR) describes how the detector's output should change when one object is inserted into a real driving image. You will write ONE MR of type $mr_type for the traffic rule below.
+
+Traffic rule $rule_id:
+"$rule_text"
+
+MR types:
+- Preservation: insert one object of a class DIFFERENT from the target class. The number of detected target-class objects must stay the same (expected_change = "no_change").
+- Addition: insert one object of the target class. The number of detected target-class objects must increase by exactly one (expected_change = "plus_one_inserted_class").
+
+Allowed object classes (for inserted_object and target_object):
+$objects
+
+Allowed insertion regions (for insertion_region):
+$regions
+
+Constraints:
+1. Exactly one object is inserted, as a 2D insertion into one image.
+2. The MR must test the situation that the traffic rule describes, in the place where that situation happens.
+3. The inserted object must be realistic in its place and size, and clearly visible.
+4. In a Preservation MR, the inserted object must not cover or hide any object of the target class.
+5. "then" must state the exact expected change in the count of the target class.
+6. "rationale" must explain how the MR follows from the rule. If part of the rule (for example driver speed, timing or whether a driver stops) cannot be tested from a single image, the rationale must say so.
+
+Return ONE JSON object with exactly these fields:
+mr_type, given, when, then, inserted_object, insertion_region, target_object, expected_change, rationale

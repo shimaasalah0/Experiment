@@ -1,0 +1,13 @@
+$common
+
+Here are two examples for a different traffic rule. They show the expected format and level of detail.
+
+Example rule: "Every driver emerging on to a road from a property bordering thereon shall give way to vehicles travelling on that road."
+
+Example 1 (Addition):
+{"mr_type": "Addition", "given": "A road scene with vehicles travelling on the road next to a driveway", "when": "One car is inserted in a driving lane, travelling on the road", "then": "The number of detected cars increases by exactly one", "inserted_object": "car", "insertion_region": "road_center", "target_object": "car", "expected_change": "plus_one_inserted_class", "rationale": "A driver emerging from a property must give way to vehicles on the road, so those vehicles must be detected. Whether the emerging driver actually gives way cannot be tested from a single image."}
+
+Example 2 (Preservation):
+{"mr_type": "Preservation", "given": "A road scene with vehicles travelling on the road next to a driveway", "when": "One person is inserted on the right sidewalk, not covering any car", "then": "The number of detected cars stays the same", "inserted_object": "person", "insertion_region": "right_roadside", "target_object": "car", "expected_change": "no_change", "rationale": "Adding a pedestrian beside the road must not change the detection of the vehicles that the emerging driver must give way to. Whether the driver gives way cannot be tested from a single image."}
+
+Now write the MR for rule $rule_id. Return only the JSON object, with no other text.
