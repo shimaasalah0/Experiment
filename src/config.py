@@ -1,7 +1,8 @@
 """Experiment settings, kept in one place so they can be reported in Chapter 3."""
 
 GENERATOR_MODEL = "llama3.1:8b"   # writes and refines the MRs
-ASSESSOR_MODEL = "qwen2.5:7b"     # judges the MRs (a different model family)
+ASSESSOR_MODEL = "qwen3:8b"       # judges the MRs (a different model family). Chosen with the negative controls:
+                                  # qwen2.5:7b got 13/25 (prompt v1); qwen3:8b got 22/25 (prompt v2, thinking on)
 
 GENERATOR_TEMPERATURE = 0.7       # some randomness, so different seeds give different MRs
 ASSESSOR_TEMPERATURE = 0.0        # no randomness, so the same MR always gets the same judgement

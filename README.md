@@ -3,12 +3,12 @@
 Code for the PSM experiment *Empirical Study on LLM-Generated Metamorphic Relations for Autonomous Vehicle Object Detection* (UTM, 2026/2027).
 
 An LLM (Llama 3.1 8B) writes metamorphic relations (MRs) from traffic rules with three prompting strategies
-(zero-shot, few-shot, chain-of-thought). A second LLM (Qwen 2.5 7B) assesses each MR once; in the "with loop"
+(zero-shot, few-shot, chain-of-thought). A second LLM (Qwen3 8B) assesses each MR once; in the "with loop"
 condition a rejected MR is refined once with the assessor's feedback. Two human raters decide which MRs are valid.
 
 ## Setup
 
-1. Install [Ollama](https://ollama.com) and pull the models: `ollama pull llama3.1:8b` and `ollama pull qwen2.5:7b`
+1. Install [Ollama](https://ollama.com) and pull the models: `ollama pull llama3.1:8b` and `ollama pull qwen3:8b`
 2. `python -m venv .venv` then `.venv\Scripts\activate` (Windows)
 3. `pip install -r requirements.txt`
 
