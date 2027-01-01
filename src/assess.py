@@ -29,14 +29,16 @@ class AssessorVerdict(BaseModel):
     feedback: str = ""
 
 
-def assess_mr(rule, mr, ask_fn=ask, model=ASSESSOR_MODEL):
+def assess_mr(rule, mr, ask_fn=ask, model=ASSESSOR_MODEL, think=None):
     """Assess one MR. Returns a record with the verdict, or with the reason the verdict could not be read."""
     prompt = build_assessor_prompt(rule["rule_id"], rule["rule_text"], mr)
-    answer = ask_fn(model, prompt, ASSESSOR_TEMPERATURE, ASSESSOR_SEED)
+    extra = {} if think is None else {"think": think}
+    answer = ask_fn(model, prompt, ASSESSOR_TEMPERATURE, ASSESSOR_SEED, **extra)
     record = {
         "model": answer["model"],
         "temperature": answer["temperature"],
         "seconds": answer["seconds"],
+        "think": think,
         "prompt": prompt,
         "raw_answer": answer["text"],
         "verdict": None,
