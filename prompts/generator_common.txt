@@ -11,6 +11,7 @@ MR types:
 
 Allowed object classes (for inserted_object and target_object):
 $objects
+Write each of inserted_object and target_object as exactly one word or phrase from this list, as plain text. For example, write "person", not "pedestrian", and "car", "bus" or "truck", not "vehicle".
 
 Allowed insertion regions (for insertion_region):
 $regions
