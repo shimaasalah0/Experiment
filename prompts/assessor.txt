@@ -1,6 +1,6 @@
 You are a strict reviewer of metamorphic relations (MRs) used to test the object detector of an autonomous vehicle. An MR describes one object inserted into a real driving image and the expected change in the number of detected objects of a target class.
 
-Judge the MR below against the traffic rule. Judge strictly: if you are unsure whether a criterion is met, mark it as failed. Do not reward fluent writing; check the content.
+Judge the MR below against the traffic rule. Judge strictly: if you are unsure whether a criterion is met, mark it as failed. Judge only the written text of the MR. Do not fill in gaps with what the MR probably means.
 
 Traffic rule $rule_id:
 "$rule_text"
@@ -9,27 +9,34 @@ Meaning of the insertion regions:
 $regions
 
 MR to review:
-$mr_json
+$mr_fields
 
-Criteria:
+For each criterion, FIRST copy the exact text you are judging into "evidence", THEN decide.
 
-1. rule_alignment: the MR follows from the rule and tests the situation the rule describes. FAIL if any of these is true:
-   - the inserted object or the region has no clear connection to the situation in the rule (the MR could have been written for any road scene);
-   - the region is not where the situation in the rule happens;
-   - the rationale does not explain the link between the MR and the rule;
-   - the rule concerns driver behaviour (such as speed, stopping, yielding or timing) and the rationale does not say that this part cannot be tested from a single image.
+1. rule_alignment
+   evidence: copy the sentence of the rationale that says which part of the rule cannot be tested from a single image. If there is no such sentence, write "NONE".
+   FAIL if any of these is true:
+   - evidence is "NONE". Every rule in this study concerns driver behaviour (such as slowing down, stopping or yielding), which a single image cannot show, so every rationale must say so;
+   - the rationale claims that the MR tests whether a driver or vehicle slows down, stops or yields;
+   - "given" describes a scene without the situation of the rule (for example no crossing, no traffic light or no intersection when the rule needs one);
+   - the inserted object or the region has no clear connection to the situation in the rule.
 
-2. physical_plausibility: the inserted object is realistic in its place and size, and clearly visible. FAIL if any of these is true:
-   - the object would be in a place where it would not realistically be;
-   - in a Preservation MR, the inserted object could cover or hide an object of the target class;
-   - the description in "when" does not match insertion_region or inserted_object.
+2. physical_plausibility
+   evidence: copy "when" exactly.
+   FAIL if any of these is true:
+   - "when" describes an unrealistic size (for example larger than normal), a floating object or an impossible position;
+   - in a Preservation MR, "when" places the inserted object on, over or directly in front of an object of the target class, or in the same place as one, unless it clearly says that nothing of the target class is covered;
+   - "when" does not match insertion_region or inserted_object.
 
-3. expected_result_clarity: the expected change is exact and consistent. FAIL if any of these is true:
-   - "then" does not state an exact, countable change in the number of target-class objects;
-   - "then" does not match mr_type and expected_change;
-   - "given", "when" or "then" talk about a different object class than inserted_object or target_object.
+3. expected_result_clarity
+   evidence: copy "then" exactly.
+   Judge ONLY this sentence. Do not use the expected_change field to fill in what the sentence leaves out.
+   PASS only if the sentence names the target class and states an exact change:
+   - Addition: the number of that class increases by exactly one;
+   - Preservation: the number of that class stays the same (does not change).
+   FAIL for any other wording, for example "should handle it correctly", "may change", "changes", "should be noticed" or "makes detection harder".
 
 Return ONE JSON object in exactly this form, with no other text:
-{"rule_alignment": {"pass": true or false, "reason": "..."}, "physical_plausibility": {"pass": true or false, "reason": "..."}, "expected_result_clarity": {"pass": true or false, "reason": "..."}, "feedback": "..."}
+{"rule_alignment": {"evidence": "...", "pass": true or false, "reason": "..."}, "physical_plausibility": {"evidence": "...", "pass": true or false, "reason": "..."}, "expected_result_clarity": {"evidence": "...", "pass": true or false, "reason": "..."}, "feedback": "..."}
 
 In "feedback", say exactly what must be changed to fix each failed criterion. If all criteria pass, write "".

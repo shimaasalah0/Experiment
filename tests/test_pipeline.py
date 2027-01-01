@@ -39,7 +39,7 @@ def verdict(ok_alignment=True):
 def fake_ask(model, prompt, temperature, seed):
     if model == ASSESSOR_MODEL:
         mr_part = prompt.split("MR to review:")[1]
-        text = verdict(ok_alignment='"truck"' not in mr_part)
+        text = verdict(ok_alignment="truck" not in mr_part)
     else:
         mr_type = re.search(r"MR of type (\w+)", prompt).group(1)
         if "Your previous MR" in prompt:                 # refiner: fixes the MR

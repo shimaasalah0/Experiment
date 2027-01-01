@@ -35,9 +35,14 @@ def build_generator_prompt(strategy, rule_id, rule_text, mr_type):
     return load(strategy).substitute(values, common=common)
 
 
-def build_assessor_prompt(rule_id, rule_text, mr_json):
+def mr_fields_text(mr):
+    """The MR as one 'field: value' line per field, which is easier for the assessor to read than JSON."""
+    return "\n".join(f"- {field}: {value}" for field, value in mr.items())
+
+
+def build_assessor_prompt(rule_id, rule_text, mr):
     return load("assessor").substitute(
-        rule_id=rule_id, rule_text=rule_text, regions=regions_text(), mr_json=mr_json
+        rule_id=rule_id, rule_text=rule_text, regions=regions_text(), mr_fields=mr_fields_text(mr)
     )
 
 

@@ -17,6 +17,7 @@ CRITERIA = ["rule_alignment", "physical_plausibility", "expected_result_clarity"
 
 
 class CriterionResult(BaseModel):
+    evidence: str = ""  # the exact MR text the assessor judged (asked for from assessor prompt v2)
     passed: bool = Field(alias="pass")
     reason: str = ""
 
@@ -30,9 +31,7 @@ class AssessorVerdict(BaseModel):
 
 def assess_mr(rule, mr, ask_fn=ask):
     """Assess one MR. Returns a record with the verdict, or with the reason the verdict could not be read."""
-    import json
-
-    prompt = build_assessor_prompt(rule["rule_id"], rule["rule_text"], json.dumps(mr, ensure_ascii=False))
+    prompt = build_assessor_prompt(rule["rule_id"], rule["rule_text"], mr)
     answer = ask_fn(ASSESSOR_MODEL, prompt, ASSESSOR_TEMPERATURE, ASSESSOR_SEED)
     record = {
         "model": answer["model"],
