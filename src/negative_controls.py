@@ -13,6 +13,7 @@ from pathlib import Path
 import pandas as pd
 
 from src.assess import assess_mr, describe_decision
+from src.config import ASSESSOR_MODEL
 from src.llm import ask
 from src.records import append_jsonl, load_rules, read_jsonl
 from src.schema import MetamorphicRelation
@@ -26,7 +27,7 @@ def handled_correctly(control, record):
     return (not record["accepted"]) and control["expected_failed_criterion"] in record["failed_criteria"]
 
 
-def run_controls(run_dir, rules, controls_path="data/negative_controls.json", ask_fn=ask):
+def run_controls(run_dir, rules, controls_path="data/negative_controls.json", ask_fn=ask, model=ASSESSOR_MODEL):
     out = Path(run_dir) / "negative_controls.jsonl"
     rules_by_id = {r["rule_id"]: r for r in rules}
     controls = json.loads(Path(controls_path).read_text(encoding="utf-8"))
@@ -35,7 +36,7 @@ def run_controls(run_dir, rules, controls_path="data/negative_controls.json", as
         if control["control_id"] in done:
             continue
         MetamorphicRelation(**control["mr"])  # controls must fit the schema; only their content is flawed
-        record = assess_mr(rules_by_id[control["rule_id"]], control["mr"], ask_fn)
+        record = assess_mr(rules_by_id[control["rule_id"]], control["mr"], ask_fn, model)
         record = {
             "control_id": control["control_id"],
             "rule_id": control["rule_id"],
@@ -67,7 +68,8 @@ def summarise_controls(records):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-dir", default="results/controls")
+    parser.add_argument("--model", default=ASSESSOR_MODEL, help="assessor model to test, e.g. qwen3:8b")
     args = parser.parse_args()
-    table = run_controls(args.run_dir, load_rules())
+    table = run_controls(args.run_dir, load_rules(), model=args.model)
     print("\nNegative controls ('none' = good MRs, which should be accepted):")
     print(table.to_string())

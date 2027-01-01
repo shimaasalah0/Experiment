@@ -10,10 +10,12 @@ from pydantic import ValidationError
 from src.schema import MetamorphicRelation
 
 FINAL_ANSWER = re.compile(r"final answer\s*:", re.IGNORECASE)
+THINKING = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)  # reasoning block of "thinking" models such as qwen3
 
 
 def extract_json(text):
     """Return the first JSON object in the text. For CoT answers, only the part after 'Final answer:' is searched."""
+    text = THINKING.sub("", text)
     parts = FINAL_ANSWER.split(text, maxsplit=1)
     if len(parts) == 2:
         text = parts[1]
