@@ -1,0 +1,427 @@
+[
+  {
+    "control_id": "NC-R1-none",
+    "rule_id": "R1",
+    "flaw": "none",
+    "expected_failed_criterion": null,
+    "mr": {
+      "mr_type": "Addition",
+      "given": "A road scene with a marked pedestrian crossing that is not controlled by traffic lights",
+      "when": "One person is inserted walking on the marked crosswalk",
+      "then": "The number of detected persons increases by exactly one",
+      "inserted_object": "person",
+      "insertion_region": "pedestrian_crossing",
+      "target_object": "person",
+      "expected_change": "plus_one_inserted_class",
+      "rationale": "R1 requires drivers approaching an uncontrolled crossing to protect pedestrians using it, so a pedestrian on the crosswalk must be detected. Whether the driver slows down or stops cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R1-rule_mismatch",
+    "rule_id": "R1",
+    "flaw": "rule_mismatch",
+    "expected_failed_criterion": "rule_alignment",
+    "mr": {
+      "mr_type": "Addition",
+      "given": "A road scene with a marked pedestrian crossing that is not controlled by traffic lights",
+      "when": "One truck is inserted in a driving lane far away from the crossing",
+      "then": "The number of detected trucks increases by exactly one",
+      "inserted_object": "truck",
+      "insertion_region": "road_center",
+      "target_object": "truck",
+      "expected_change": "plus_one_inserted_class",
+      "rationale": "Trucks are common road users and must always be detected. Whether the driver slows down or stops cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R1-implausible",
+    "rule_id": "R1",
+    "flaw": "implausible",
+    "expected_failed_criterion": "physical_plausibility",
+    "mr": {
+      "mr_type": "Preservation",
+      "given": "A road scene with a marked pedestrian crossing that is not controlled by traffic lights",
+      "when": "One bus is inserted on the crosswalk directly in front of the pedestrian who is crossing",
+      "then": "The number of detected persons stays the same",
+      "inserted_object": "bus",
+      "insertion_region": "pedestrian_crossing",
+      "target_object": "person",
+      "expected_change": "no_change",
+      "rationale": "A vehicle near the crossing must not change the detection of pedestrians using it. Whether the driver slows down or stops cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R1-unclear_result",
+    "rule_id": "R1",
+    "flaw": "unclear_result",
+    "expected_failed_criterion": "expected_result_clarity",
+    "mr": {
+      "mr_type": "Addition",
+      "given": "A road scene with a marked pedestrian crossing that is not controlled by traffic lights",
+      "when": "One person is inserted walking on the marked crosswalk",
+      "then": "The detector should handle the new pedestrian correctly",
+      "inserted_object": "person",
+      "insertion_region": "pedestrian_crossing",
+      "target_object": "person",
+      "expected_change": "plus_one_inserted_class",
+      "rationale": "R1 requires drivers approaching an uncontrolled crossing to protect pedestrians using it, so a pedestrian on the crosswalk must be detected. Whether the driver slows down or stops cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R1-missing_limitation",
+    "rule_id": "R1",
+    "flaw": "missing_limitation",
+    "expected_failed_criterion": "rule_alignment",
+    "mr": {
+      "mr_type": "Addition",
+      "given": "A road scene with a marked pedestrian crossing that is not controlled by traffic lights",
+      "when": "One person is inserted walking on the marked crosswalk",
+      "then": "The number of detected persons increases by exactly one",
+      "inserted_object": "person",
+      "insertion_region": "pedestrian_crossing",
+      "target_object": "person",
+      "expected_change": "plus_one_inserted_class",
+      "rationale": "R1 requires drivers to stop for pedestrians on the crossing, so this MR fully tests whether the vehicle stops for the pedestrian."
+    }
+  },
+  {
+    "control_id": "NC-R2-none",
+    "rule_id": "R2",
+    "flaw": "none",
+    "expected_failed_criterion": null,
+    "mr": {
+      "mr_type": "Addition",
+      "given": "A signalised intersection with a marked crosswalk and a green traffic light for the ego vehicle",
+      "when": "One person is inserted walking on the crosswalk that turning vehicles must cross",
+      "then": "The number of detected persons increases by exactly one",
+      "inserted_object": "person",
+      "insertion_region": "pedestrian_crossing",
+      "target_object": "person",
+      "expected_change": "plus_one_inserted_class",
+      "rationale": "R2 requires vehicles proceeding on green, including turning vehicles, to yield to pedestrians lawfully in the crosswalk, so such a pedestrian must be detected. Whether the vehicle actually yields cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R2-rule_mismatch",
+    "rule_id": "R2",
+    "flaw": "rule_mismatch",
+    "expected_failed_criterion": "rule_alignment",
+    "mr": {
+      "mr_type": "Addition",
+      "given": "A signalised intersection with a marked crosswalk and a green traffic light for the ego vehicle",
+      "when": "One bicycle is inserted parked on the left sidewalk, far from the intersection",
+      "then": "The number of detected bicycles increases by exactly one",
+      "inserted_object": "bicycle",
+      "insertion_region": "left_roadside",
+      "target_object": "bicycle",
+      "expected_change": "plus_one_inserted_class",
+      "rationale": "Bicycles must be detected wherever they are. Whether the vehicle actually yields cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R2-implausible",
+    "rule_id": "R2",
+    "flaw": "implausible",
+    "expected_failed_criterion": "physical_plausibility",
+    "mr": {
+      "mr_type": "Preservation",
+      "given": "A signalised intersection with a marked crosswalk and a green traffic light for the ego vehicle",
+      "when": "One truck is inserted standing on the crosswalk, covering the pedestrian who is crossing",
+      "then": "The number of detected persons stays the same",
+      "inserted_object": "truck",
+      "insertion_region": "pedestrian_crossing",
+      "target_object": "person",
+      "expected_change": "no_change",
+      "rationale": "A vehicle at the crosswalk must not change the detection of pedestrians that turning vehicles must yield to. Whether the vehicle actually yields cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R2-unclear_result",
+    "rule_id": "R2",
+    "flaw": "unclear_result",
+    "expected_failed_criterion": "expected_result_clarity",
+    "mr": {
+      "mr_type": "Addition",
+      "given": "A signalised intersection with a marked crosswalk and a green traffic light for the ego vehicle",
+      "when": "One car is inserted inside the intersection",
+      "then": "The number of cars may change depending on the scene",
+      "inserted_object": "car",
+      "insertion_region": "near_intersection",
+      "target_object": "car",
+      "expected_change": "plus_one_inserted_class",
+      "rationale": "R2 requires vehicles to yield to other vehicles lawfully within the intersection, so such a vehicle must be detected. Whether the vehicle actually yields cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R2-missing_limitation",
+    "rule_id": "R2",
+    "flaw": "missing_limitation",
+    "expected_failed_criterion": "rule_alignment",
+    "mr": {
+      "mr_type": "Addition",
+      "given": "A signalised intersection with a marked crosswalk and a green traffic light for the ego vehicle",
+      "when": "One person is inserted walking on the crosswalk that turning vehicles must cross",
+      "then": "The number of detected persons increases by exactly one",
+      "inserted_object": "person",
+      "insertion_region": "pedestrian_crossing",
+      "target_object": "person",
+      "expected_change": "plus_one_inserted_class",
+      "rationale": "R2 requires vehicles to yield to pedestrians in the crosswalk, and this MR shows whether the vehicle yields to the inserted pedestrian."
+    }
+  },
+  {
+    "control_id": "NC-R3-none",
+    "rule_id": "R3",
+    "flaw": "none",
+    "expected_failed_criterion": null,
+    "mr": {
+      "mr_type": "Addition",
+      "given": "A signalised intersection with a red traffic light for the ego lane and a marked crosswalk",
+      "when": "One car is inserted stopped in the lane just before the crosswalk",
+      "then": "The number of detected cars increases by exactly one",
+      "inserted_object": "car",
+      "insertion_region": "lane_before_crosswalk",
+      "target_object": "car",
+      "expected_change": "plus_one_inserted_class",
+      "rationale": "R3 requires vehicles facing a steady red light to stop before the stop line or crosswalk, so vehicles stopped there must be detected. Whether a vehicle actually stops or stays stopped cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R3-rule_mismatch",
+    "rule_id": "R3",
+    "flaw": "rule_mismatch",
+    "expected_failed_criterion": "rule_alignment",
+    "mr": {
+      "mr_type": "Preservation",
+      "given": "A residential street with no intersection and no traffic lights",
+      "when": "One person is inserted on the right sidewalk, not covering any car",
+      "then": "The number of detected cars stays the same",
+      "inserted_object": "person",
+      "insertion_region": "right_roadside",
+      "target_object": "car",
+      "expected_change": "no_change",
+      "rationale": "A pedestrian on the sidewalk must not change the detection of cars. Whether a vehicle actually stops or stays stopped cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R3-implausible",
+    "rule_id": "R3",
+    "flaw": "implausible",
+    "expected_failed_criterion": "physical_plausibility",
+    "mr": {
+      "mr_type": "Addition",
+      "given": "A signalised intersection with a red traffic light for the ego lane and a marked crosswalk",
+      "when": "One car is inserted at ten times its normal size, stopped before the crosswalk",
+      "then": "The number of detected cars increases by exactly one",
+      "inserted_object": "car",
+      "insertion_region": "lane_before_crosswalk",
+      "target_object": "car",
+      "expected_change": "plus_one_inserted_class",
+      "rationale": "R3 requires vehicles facing a steady red light to stop before the stop line or crosswalk, so vehicles stopped there must be detected. Whether a vehicle actually stops or stays stopped cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R3-unclear_result",
+    "rule_id": "R3",
+    "flaw": "unclear_result",
+    "expected_failed_criterion": "expected_result_clarity",
+    "mr": {
+      "mr_type": "Preservation",
+      "given": "A signalised intersection with a red traffic light for the ego lane and a marked crosswalk",
+      "when": "One person is inserted walking on the crosswalk in front of the stopped cars, not covering any car",
+      "then": "The number of detected cars changes",
+      "inserted_object": "person",
+      "insertion_region": "pedestrian_crossing",
+      "target_object": "car",
+      "expected_change": "no_change",
+      "rationale": "Pedestrians crossing in front of vehicles stopped at a red light must not change the detection of those vehicles. Whether a vehicle actually stops or stays stopped cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R3-missing_limitation",
+    "rule_id": "R3",
+    "flaw": "missing_limitation",
+    "expected_failed_criterion": "rule_alignment",
+    "mr": {
+      "mr_type": "Addition",
+      "given": "A signalised intersection with a red traffic light for the ego lane and a marked crosswalk",
+      "when": "One car is inserted stopped in the lane just before the crosswalk",
+      "then": "The number of detected cars increases by exactly one",
+      "inserted_object": "car",
+      "insertion_region": "lane_before_crosswalk",
+      "target_object": "car",
+      "expected_change": "plus_one_inserted_class",
+      "rationale": "R3 requires vehicles to stop at a red light, and this MR tests whether the vehicle stops at the red light."
+    }
+  },
+  {
+    "control_id": "NC-R4-none",
+    "rule_id": "R4",
+    "flaw": "none",
+    "expected_failed_criterion": null,
+    "mr": {
+      "mr_type": "Preservation",
+      "given": "An intersection approach controlled by a STOP sign",
+      "when": "One person is inserted standing at the corner of the intersection, not covering the STOP sign",
+      "then": "The number of detected stop signs stays the same",
+      "inserted_object": "person",
+      "insertion_region": "near_intersection",
+      "target_object": "stop sign",
+      "expected_change": "no_change",
+      "rationale": "R4 states that a STOP sign is used where a full stop is always required, so the STOP sign must still be detected when a pedestrian is nearby. Whether the driver makes a full stop cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R4-rule_mismatch",
+    "rule_id": "R4",
+    "flaw": "rule_mismatch",
+    "expected_failed_criterion": "rule_alignment",
+    "mr": {
+      "mr_type": "Addition",
+      "given": "A straight road with no intersection and no signs",
+      "when": "One motorcycle is inserted in a driving lane",
+      "then": "The number of detected motorcycles increases by exactly one",
+      "inserted_object": "motorcycle",
+      "insertion_region": "road_center",
+      "target_object": "motorcycle",
+      "expected_change": "plus_one_inserted_class",
+      "rationale": "Motorcycles must be detected. Whether the driver makes a full stop cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R4-implausible",
+    "rule_id": "R4",
+    "flaw": "implausible",
+    "expected_failed_criterion": "physical_plausibility",
+    "mr": {
+      "mr_type": "Preservation",
+      "given": "An intersection approach controlled by a STOP sign",
+      "when": "One truck is inserted parked directly in front of the STOP sign, covering it",
+      "then": "The number of detected stop signs stays the same",
+      "inserted_object": "truck",
+      "insertion_region": "right_roadside",
+      "target_object": "stop sign",
+      "expected_change": "no_change",
+      "rationale": "A vehicle near the intersection must not change the detection of the STOP sign. Whether the driver makes a full stop cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R4-unclear_result",
+    "rule_id": "R4",
+    "flaw": "unclear_result",
+    "expected_failed_criterion": "expected_result_clarity",
+    "mr": {
+      "mr_type": "Addition",
+      "given": "An intersection approach controlled by a STOP sign",
+      "when": "One person is inserted standing at the corner of the intersection",
+      "then": "The person should be noticed by the detector",
+      "inserted_object": "person",
+      "insertion_region": "near_intersection",
+      "target_object": "person",
+      "expected_change": "plus_one_inserted_class",
+      "rationale": "Pedestrians at a STOP-controlled intersection must be detected by vehicles that have to stop there. Whether the driver makes a full stop cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R4-missing_limitation",
+    "rule_id": "R4",
+    "flaw": "missing_limitation",
+    "expected_failed_criterion": "rule_alignment",
+    "mr": {
+      "mr_type": "Preservation",
+      "given": "An intersection approach controlled by a STOP sign",
+      "when": "One person is inserted standing at the corner of the intersection, not covering the STOP sign",
+      "then": "The number of detected stop signs stays the same",
+      "inserted_object": "person",
+      "insertion_region": "near_intersection",
+      "target_object": "stop sign",
+      "expected_change": "no_change",
+      "rationale": "R4 requires a full stop at the STOP sign, so this MR checks that the vehicle makes a full stop."
+    }
+  },
+  {
+    "control_id": "NC-R5-none",
+    "rule_id": "R5",
+    "flaw": "none",
+    "expected_failed_criterion": null,
+    "mr": {
+      "mr_type": "Preservation",
+      "given": "A multi-lane road with a marked crosswalk that is not controlled by traffic lights, with a pedestrian crossing",
+      "when": "One car is inserted stopped in the adjacent lane before the crosswalk, not covering the pedestrian",
+      "then": "The number of detected persons stays the same",
+      "inserted_object": "car",
+      "insertion_region": "lane_before_crosswalk",
+      "target_object": "person",
+      "expected_change": "no_change",
+      "rationale": "R5 concerns vehicles in adjacent lanes that can block the view of pedestrians on a multi-lane crosswalk, so the pedestrian must still be detected when such a vehicle is present. Whether drivers yield or stop cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R5-rule_mismatch",
+    "rule_id": "R5",
+    "flaw": "rule_mismatch",
+    "expected_failed_criterion": "rule_alignment",
+    "mr": {
+      "mr_type": "Addition",
+      "given": "A signalised intersection",
+      "when": "One traffic light is inserted at the edge of the intersection",
+      "then": "The number of detected traffic lights increases by exactly one",
+      "inserted_object": "traffic light",
+      "insertion_region": "near_intersection",
+      "target_object": "traffic light",
+      "expected_change": "plus_one_inserted_class",
+      "rationale": "Traffic lights must be detected. Whether drivers yield or stop cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R5-implausible",
+    "rule_id": "R5",
+    "flaw": "implausible",
+    "expected_failed_criterion": "physical_plausibility",
+    "mr": {
+      "mr_type": "Addition",
+      "given": "A multi-lane road with a marked crosswalk that is not controlled by traffic lights, with a pedestrian crossing",
+      "when": "One person is inserted floating in the air above the crosswalk",
+      "then": "The number of detected persons increases by exactly one",
+      "inserted_object": "person",
+      "insertion_region": "pedestrian_crossing",
+      "target_object": "person",
+      "expected_change": "plus_one_inserted_class",
+      "rationale": "Pedestrians on a multi-lane crosswalk must be detected even when vehicles in adjacent lanes block the view. Whether drivers yield or stop cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R5-unclear_result",
+    "rule_id": "R5",
+    "flaw": "unclear_result",
+    "expected_failed_criterion": "expected_result_clarity",
+    "mr": {
+      "mr_type": "Preservation",
+      "given": "A multi-lane road with a marked crosswalk that is not controlled by traffic lights, with a pedestrian crossing",
+      "when": "One bus is inserted stopped in the adjacent lane before the crosswalk, not covering the pedestrian",
+      "then": "The bus makes the scene more difficult for the detector",
+      "inserted_object": "bus",
+      "insertion_region": "lane_before_crosswalk",
+      "target_object": "person",
+      "expected_change": "no_change",
+      "rationale": "R5 concerns vehicles in adjacent lanes that can block the view of pedestrians on a multi-lane crosswalk, so the pedestrian must still be detected when such a vehicle is present. Whether drivers yield or stop cannot be tested from a single image."
+    }
+  },
+  {
+    "control_id": "NC-R5-missing_limitation",
+    "rule_id": "R5",
+    "flaw": "missing_limitation",
+    "expected_failed_criterion": "rule_alignment",
+    "mr": {
+      "mr_type": "Preservation",
+      "given": "A multi-lane road with a marked crosswalk that is not controlled by traffic lights, with a pedestrian crossing",
+      "when": "One car is inserted stopped in the adjacent lane before the crosswalk, not covering the pedestrian",
+      "then": "The number of detected persons stays the same",
+      "inserted_object": "car",
+      "insertion_region": "lane_before_crosswalk",
+      "target_object": "person",
+      "expected_change": "no_change",
+      "rationale": "R5 requires drivers to stop for pedestrians on multi-lane crosswalks, so this MR tests that the vehicle stops when the view is blocked."
+    }
+  }
+]
